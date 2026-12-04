@@ -66,4 +66,14 @@ class Keranjang_produk_model extends CI_Model
 
         return ($this->db->affected_rows() != 1) ? false : true;
     }
+
+    // Hapus SELURUH produk pada satu keranjang berdasarkan keranjang_id.
+    // Dipakai saat checkout: hapus($id) di atas memakai id_keranjang_produk,
+    // sehingga tidak bisa dipakai untuk membersihkan satu keranjang.
+    public function hapus_by_keranjang($keranjang_id)
+    {
+        $this->db->delete($this->_table, array('keranjang_id' => $keranjang_id));
+
+        return ($this->db->affected_rows() >= 1);
+    }
 }
