@@ -1,4 +1,4 @@
-  <!-- Main Sidebar Container -->
+<!-- Main Sidebar Container -->
   <aside class="main-sidebar sidebar-dark-primary elevation-4">
     <!-- Brand Logo -->
     <a href="index3.html" class="brand-link">
@@ -30,11 +30,17 @@
         </div>
       </div>
 
+      <?php
+        $uri = uri_string();
+        $kategori_active = (strpos($uri, 'admin/kategori') === 0);
+        $kota_active     = (strpos($uri, 'admin/kota') === 0);
+        $produk_active   = (strpos($uri, 'admin/produk') === 0);
+        $master_open     = $kategori_active || $produk_active;
+      ?>
+
       <!-- Sidebar Menu -->
       <nav class="mt-2">
         <ul class="nav nav-pills nav-sidebar flex-column" data-widget="treeview" role="menu" data-accordion="false">
-          <!-- Add icons to the links using the .nav-icon class
-               with font-awesome or any other icon font library -->
           <li class="nav-item menu-open">
             <a href="#" class="nav-link active">
               <i class="nav-icon fas fa-tachometer-alt"></i>
@@ -45,18 +51,30 @@
             </a>
             <ul class="nav nav-treeview">
               <li class="nav-item">
-                <a href="<?= base_url('admin/kategori') ?>" class="nav-link <?= (strpos(uri_string(), 'admin/kategori') === 0) ? 'active' : '' ?>">
+                <a href="<?= base_url('admin/kategori') ?>" class="nav-link <?= $kategori_active ? 'active' : '' ?>">
                   <i class="far fa-circle nav-icon"></i>
                   <p>Kategori</p>
                 </a>
               </li>
               <li class="nav-item">
-                <a href="<?= base_url('admin/produk') ?>" class="nav-link <?= (strpos(uri_string(), 'admin/produk') === 0) ? 'active' : '' ?>">
+                <a href="<?= base_url('admin/kota') ?>" class="nav-link <?= $kota_active ? 'active' : '' ?>">
+                  <i class="far fa-circle nav-icon"></i>
+                  <p>Kota</p>
+                </a>
+              </li>
+              <li class="nav-item">
+                <a href="<?= base_url('admin/produk') ?>" class="nav-link <?= $produk_active ? 'active' : '' ?>">
                   <i class="far fa-circle nav-icon"></i>
                   <p>Produk</p>
                 </a>
               </li>
             </ul>
+          </li>
+          <li class="nav-item">
+              <a href="<?= base_url('admin/pesanan') ?>" class="nav-link <?= $this->uri->segment(2) == 'pesanan' ? 'active' : '' ?>">
+                  <i class="nav-icon fas fa-receipt"></i>
+                  <p>Pesanan</p>
+              </a>
           </li>
           <li class="nav-item">
               <a href="<?= base_url('admin/logout') ?>" class="nav-link">
@@ -71,4 +89,13 @@
     <!-- /.sidebar -->
   </aside>
 
-  
+  <style>
+    .main-sidebar .nav-treeview .nav-link.active {
+      background-color: #ffffff;
+      color: #343a40;
+    }
+    .main-sidebar .nav-treeview .nav-link.active .nav-icon,
+    .main-sidebar .nav-treeview .nav-link.active p {
+      color: #343a40;
+    }
+  </style>
