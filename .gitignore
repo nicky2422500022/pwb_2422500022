@@ -20,3 +20,6 @@ application/cache/sessions/*
 backup_pertemuan4/
 backup_final_pertemuan4/
 backup_pertemuan5_6/
+
+# Upload bukti bayar pelanggan (jangan di-commit)
+uploads/pembayaran/
