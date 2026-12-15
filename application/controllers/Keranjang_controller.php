@@ -10,7 +10,7 @@ class Keranjang_controller extends CI_Controller
         $this->load->model('keranjang_produk_model');
         $this->load->model('produk_model');
         $this->load->model('produk_gambar_model');
-        if (!$this->session->has_userdata('pelanggan_login')) {
+        if (!$this->session->has_userdata('pelanggan_login') || !$this->session->userdata('pelanggan_id')) {
             redirect('login');
             die;
         }
@@ -18,7 +18,7 @@ class Keranjang_controller extends CI_Controller
 
     public function index()
     {
-        $pelanggan_id = $this->session->userdata('id');
+        $pelanggan_id = $this->session->userdata('pelanggan_id');
         $keranjang = $this->keranjang_model->get_by_pelanggan($pelanggan_id);
 
         if ($keranjang) {
@@ -49,7 +49,6 @@ class Keranjang_controller extends CI_Controller
             $this->load->view('ecom/keranjang', $data);
             $this->load->view('ecom/template/footer');
         } else {
-            echo "keranjang kosong";
             $this->session->set_flashdata('message', '
                 <div class="alert alert-danger d-flex align-items-center alert-dismissible fade show" role="alert">
                     <svg class="bi flex-shrink-0 me-2" width="24" height="24" role="img" aria-label="Danger:">
@@ -81,7 +80,7 @@ class Keranjang_controller extends CI_Controller
     {
         $id_produk = $this->input->post('id_produk');
         $jumlah = $this->input->post('jumlah');
-        $pelanggan_id = $this->session->userdata('id');
+        $pelanggan_id = $this->session->userdata('pelanggan_id');
 
         $produk = $this->produk_model->get_by_id($id_produk);
         if (!$produk || $produk['stok'] < $jumlah) {
@@ -153,7 +152,6 @@ class Keranjang_controller extends CI_Controller
 
     private function _ubah_produk_keranjang()
     {
-        echo "ubah produk keranjang";
         $id_produk = $this->input->post('id_produk');
         $jumlah = $this->input->post('jumlah');
         $id_keranjang_produk = $this->input->post('id_keranjang_produk');

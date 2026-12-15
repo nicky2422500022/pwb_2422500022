@@ -33,7 +33,7 @@ class Pelanggan_controller extends CI_Controller
         $check = $this->pelanggan_model->check_login($email, $password);
         if ($check) {
             $session_data = array(
-                'id' => $check['id_pelanggan'],
+                'pelanggan_id' => $check['id_pelanggan'],
                 'email' => $check['email'],
                 'nama' => $check['nama_pelanggan'],
                 'pelanggan_login' => TRUE
@@ -141,19 +141,19 @@ class Pelanggan_controller extends CI_Controller
 
     public function logout()
     {
-        $session_data = array('id', 'email', 'nama', 'pelanggan_login');
+        $session_data = array('pelanggan_id', 'email', 'nama', 'pelanggan_login');
         $this->session->unset_userdata($session_data);
         redirect(base_url());
     }
 
     public function profil()
     {
-        if (!$this->session->has_userdata('pelanggan_login')) {
+        if (!$this->session->has_userdata('pelanggan_login') || !$this->session->userdata('pelanggan_id')) {
             redirect('login');
             die;
         }
 
-        $id = $this->session->userdata('id');
+        $id = $this->session->userdata('pelanggan_id');
         $pelanggan = $this->pelanggan_model->get_by_id($id);
 
         if (!$pelanggan) {
@@ -168,7 +168,7 @@ class Pelanggan_controller extends CI_Controller
                 <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
             </div>
             ');
-            $this->session->unset_userdata(array('id', 'email', 'nama', 'pelanggan_login'));
+            $this->session->unset_userdata(array('pelanggan_id', 'email', 'nama', 'pelanggan_login'));
             redirect('login');
             die;
         }

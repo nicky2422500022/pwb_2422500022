@@ -33,7 +33,7 @@ class Admin_auth_controller extends CI_Controller
         if ($check) {
 
             $session_data = array(
-                'id' => $check['id_admin'],
+                'admin_id' => $check['id_admin'],
                 'username' => $check['username'],
                 'full_name' => $check['full_name'],
                 'admin_login' => TRUE
@@ -63,7 +63,7 @@ class Admin_auth_controller extends CI_Controller
 
     public function logout()
     {
-        $session_data = array('id', 'username', 'full_name', 'admin_login');
+        $session_data = array('admin_id', 'username', 'full_name', 'admin_login');
         $this->session->unset_userdata($session_data);
         redirect('admin/login');
     }

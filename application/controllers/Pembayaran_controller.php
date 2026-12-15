@@ -13,7 +13,7 @@ class Pembayaran_controller extends CI_Controller
 
     public function index($pesanan_id = null)
     {
-        $pelanggan_id = $this->session->userdata('id');
+        $pelanggan_id = $this->session->userdata('pelanggan_id');
 
         if (!$pelanggan_id) {
             redirect('login');

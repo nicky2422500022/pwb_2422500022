@@ -14,7 +14,7 @@ class Pesanan_controller extends CI_Controller
         $this->load->model('pesanan_produk_model');
         $this->load->model('pembayaran_model');
         $this->load->model('pengiriman_model');
-        if (!$this->session->has_userdata('pelanggan_login')) {
+        if (!$this->session->has_userdata('pelanggan_login') || !$this->session->userdata('pelanggan_id')) {
             redirect('login');
             die;
         }
@@ -23,7 +23,7 @@ class Pesanan_controller extends CI_Controller
     public function index()
     {
 
-        $pelanggan_id = $this->session->userdata('id');
+        $pelanggan_id = $this->session->userdata('pelanggan_id');
 
         $pesanan = $this->pesanan_model->get_by_pelanggan($pelanggan_id);
         if (!$pesanan) {
@@ -63,7 +63,7 @@ class Pesanan_controller extends CI_Controller
 
     public function tambah_pesanan()
     {
-        $pelanggan_id = $this->session->userdata('id');
+        $pelanggan_id = $this->session->userdata('pelanggan_id');
         $id_keranjang = $this->input->post('keranjang_id');
 
         $keranjang = $this->keranjang_model->getKeranjangByIdAndPelanggan($id_keranjang, $pelanggan_id);
