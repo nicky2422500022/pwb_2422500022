@@ -36,7 +36,7 @@
                 </tr>
             </thead>
             <tbody>
-                <!-- Produk 1 -->
+
                 <?php foreach ($produk as $item): ?>
                     <tr>
                         <td>
@@ -50,7 +50,7 @@
                         <td>Rp <?= number_format($item['harga']) ?></td>
                         <td>
                             <div class="d-flex align-items-center gap-1">
-                                <!-- Tombol MINUS -->
+
                                 <form action="<?= base_url('keranjang/ubah') ?>" method="post" class="d-inline">
                                     <input type="hidden" name="id_keranjang_produk" value="<?= $item['id_keranjang_produk'] ?>">
                                     <input type="hidden" name="id_produk" value="<?= $item['id_produk'] ?>">
@@ -58,10 +58,8 @@
                                     <button type="submit" class="btn btn-outline-secondary btn-sm qty-btn" <?= ($item['jumlah'] <= 1 ? 'disabled' : '') ?>>-</button>
                                 </form>
 
-                                <!-- Tampilkan jumlah sekarang -->
                                 <span><?= $item['jumlah'] ?></span>
 
-                                <!-- Tombol PLUS -->
                                 <form action="<?= base_url('keranjang/ubah') ?>" method="post" class="d-inline">
                                     <input type="hidden" name="id_keranjang_produk" value="<?= $item['id_keranjang_produk'] ?>">
                                     <input type="hidden" name="id_produk" value="<?= $item['id_produk'] ?>">
@@ -82,7 +80,6 @@
                     </tr>
                 <?php endforeach; ?>
 
-                <!-- Total Keseluruhan -->
                 <tr class="table-light">
                     <td colspan="3" class="text-end"><strong>Total Keseluruhan:</strong></td>
                     <td><strong>Rp <?= number_format($total) ?></strong></td>

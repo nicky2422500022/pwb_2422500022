@@ -1,4 +1,3 @@
-       <!-- <div class="b-example-divider"></div> -->
 <div class="container mt-4">
     <footer class="py-5">
         <div class="row">
@@ -64,7 +63,6 @@
         </div>
     </footer>
 </div>
-
 
 <script src="<?= base_url() ?>assets/template_frontend/plugins/bootstrap/js/bootstrap.bundle.min.js" crossorigin="anonymous"></script>
 <script src="<?= base_url() ?>assets/template_frontend/js/scripts.js"></script>

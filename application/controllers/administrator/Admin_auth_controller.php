@@ -6,7 +6,7 @@ class Admin_auth_controller extends CI_Controller
     public function __construct()
     {
         parent::__construct();
-        // Load model
+
         $this->load->model('Administrator_model');
     }
 
@@ -31,7 +31,7 @@ class Admin_auth_controller extends CI_Controller
         $check = $this->Administrator_model->check_login($username, md5($password));
 
         if ($check) {
-            // jika ada
+
             $session_data = array(
                 'id' => $check['id_admin'],
                 'username' => $check['username'],
@@ -42,7 +42,7 @@ class Admin_auth_controller extends CI_Controller
             $this->session->set_userdata($session_data);
             redirect('admin');
         } else {
-            // jika tidak ada
+
             $this->session->set_flashdata('message', '
                 <div class="alert alert-danger d-flex align-items-center alert-dismissible fade show"
                     role="alert">

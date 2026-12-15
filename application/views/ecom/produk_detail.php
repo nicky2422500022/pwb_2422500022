@@ -95,8 +95,6 @@
             centerMode: true,
             focusOnSelect: true
         });
-        // $('.your-class').slick({
-        //     setting-name: setting-value
-        // });
+
     });
 </script>

@@ -1,55 +1,6 @@
 <?php
 defined('BASEPATH') OR exit('No direct script access allowed');
 
-/*
-| -------------------------------------------------------------------------
-| URI ROUTING
-| -------------------------------------------------------------------------
-| This file lets you re-map URI requests to specific controller functions.
-|
-| Typically there is a one-to-one relationship between a URL string
-| and its corresponding controller class/method. The segments in a
-| URL normally follow this pattern:
-|
-|	example.com/class/method/id/
-|
-| In some instances, however, you may want to remap this relationship
-| so that a different class/function is called than the one
-| corresponding to the URL.
-|
-| Please see the user guide for complete details:
-|
-|	https://codeigniter.com/userguide3/general/routing.html
-|
-| -------------------------------------------------------------------------
-| RESERVED ROUTES
-| -------------------------------------------------------------------------
-|
-| There are three reserved routes:
-|
-|	$route['default_controller'] = 'welcome';
-|
-| This route indicates which controller class should be loaded if the
-| URI contains no data. In the above example, the "welcome" class
-| would be loaded.
-|
-|	$route['404_override'] = 'errors/page_missing';
-|
-| This route will tell the Router which controller/method to use if those
-| provided in the URL cannot be matched to a valid route.
-|
-|	$route['translate_uri_dashes'] = FALSE;
-|
-| This is not exactly a route, but allows you to automatically route
-| controller and method names that contain dashes. '-' isn't a valid
-| class or method name character, so it requires translation.
-| When you set this option to TRUE, it will replace ALL dashes in the
-| controller and method URI segments.
-|
-| Examples:	my-controller/index	-> my_controller/index
-|		my-controller/my-method	-> my_controller/my_method
-*/
-
 $route['default_controller'] = 'dashboard';
 $route['404_override'] = '';
 $route['translate_uri_dashes'] = FALSE;
@@ -68,35 +19,33 @@ $route['admin/produk/hapus/(:num)'] = 'administrator/Produk_controller/hapus_pro
 $route['admin/produk/hapus_gambar/(:num)/(:num)'] = 'administrator/Produk_controller/hapus_gambar/$1/$2';
 $route['admin/produk/ubah_gambar/(:num)/(:num)'] = 'administrator/Produk_controller/ubah_gambar/$1/$2';
 
-
 $route['admin/kota'] = 'administrator/Kota2422500022_controller/index';
 $route['admin/kota/tambah'] = 'administrator/Kota2422500022_controller/tambah_kota';
 $route['admin/kota/hapus/(:num)'] = 'administrator/Kota2422500022_controller/hapus_kota/$1';
 $route['admin/kota/ubah/(:num)'] = 'administrator/Kota2422500022_controller/ubah_kota/$1';
 
-#pelanggan
 $route['login'] = 'pelanggan_controller/login';
 $route['register'] = 'pelanggan_controller/register';
 $route['logout'] = 'pelanggan_controller/logout';
 $route['profil'] = 'pelanggan_controller/profil';
 
-#ecom
 $route['produk'] = 'produk_controller/detail';
 $route['produk/(:num)'] = 'produk_controller/detail/$1';
 
-#Keranjang
 $route['keranjang'] = 'keranjang_controller/index';
 $route['keranjang/tambah'] = 'keranjang_controller/tambah';
 $route['keranjang/ubah'] = 'keranjang_controller/ubah_keranjang';
 $route['keranjang/hapus'] = 'keranjang_controller/hapus_produk_keranjang';
 
-#Pesanan
 $route['pesanan'] = 'pesanan_controller/index';
 $route['pesanan/tambah'] = 'pesanan_controller/tambah_pesanan';
 
-# pembayaran (sisi pelanggan)
 $route['pembayaran/(:num)'] = 'pembayaran_controller/index/$1';
 
-# pesanan admin
 $route['admin/pesanan'] = 'administrator/admin_pesanan_controller/index';
 $route['admin/pesanan/cetak/(:num)'] = 'administrator/admin_pesanan_controller/cetak_struk/$1';
+$route['admin/pesanan/input-kirim/(:num)'] = 'administrator/admin_pesanan_controller/input_pengiriman/$1';
+$route['admin/pesanan/data-kirim/(:num)'] = 'administrator/admin_pesanan_controller/data_kirim/$1';
+$route['admin/pesanan/cetak-kirim/(:num)'] = 'administrator/admin_pesanan_controller/cetak_kirim/$1';
+
+$route['admin/laporan'] = 'administrator/admin_laporan_controller/index';

@@ -1,7 +1,5 @@
-<!-- Content Wrapper. Contains page content -->
 <div class="content-wrapper">
 
-  <!-- Content Header -->
   <div class="content-header">
     <div class="container-fluid">
       <div class="row mb-2">
@@ -19,7 +17,6 @@
     </div>
   </div>
 
-  <!-- Main content -->
   <div class="content">
     <div class="container-fluid">
       <div class="row">

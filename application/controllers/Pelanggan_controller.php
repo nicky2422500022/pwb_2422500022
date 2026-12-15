@@ -62,8 +62,7 @@ class Pelanggan_controller extends CI_Controller
             redirect(base_url());
             die;
         }
-        // set required semua
-        // rule lengkap --> https://codeigniter.com/userguide3/libraries/form_validation.html#rule-reference
+
         $this->form_validation->set_rules('nama', 'Nama Lengkap', 'required');
         $this->form_validation->set_rules('nopon', 'No Telpon', 'required');
         $this->form_validation->set_rules('alamat', 'Alamat', 'required');
@@ -84,8 +83,7 @@ class Pelanggan_controller extends CI_Controller
     private function __register()
     {
         $email = $this->input->post('email');
-        // check apakah email sudah di daftarkan?
-        // atau bisa juga dengan menggunakan form_validation dengan rule is_unique pada email
+
         if (!($this->pelanggan_model->get_by_email($email))) {
             $data = [
                 'email' => $email,

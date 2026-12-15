@@ -1,11 +1,3 @@
--- ============================================================
--- PWB Pertemuan 12 : Transaksi (Checkout, Pesanan, Histori Pesanan)
--- Database : pwb_2422500022
--- Dibuat   : 2026-12-04
--- Catatan  : Skrip ini hanya MENAMBAH tabel baru (pesanan,
---            pesanan_produk). Tidak mengubah tabel lama.
--- ============================================================
-
 CREATE TABLE IF NOT EXISTS `pesanan` (
   `id_pesanan` INT NOT NULL AUTO_INCREMENT,
   `pelanggan_id` INT NOT NULL,

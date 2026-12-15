@@ -57,20 +57,35 @@
                     </div>
                 </div>
 
-                <div class="card-footer d-flex justify-content-between align-items-center">
+                <div class="card-footer d-flex justify-content-between align-items-center flex-wrap gap-2">
                     <div>
                         <small class="text-muted d-block">Total Pesanan</small>
                         <span class="text-primary fw-bold">Rp <?= number_format($order['total_pesanan'], 0, ',', '.') ?></span>
+                        <?php if (isset($order['status_pembayaran']) && $order['status_pembayaran'] === 'Bayar'): ?>
+                            <?php if (!empty($order['pengiriman'])): ?>
+                                <div class="mt-1">
+                                    <small class="text-muted">Pengiriman:</small><br>
+                                    <span class="badge bg-info"><?= htmlspecialchars($order['pengiriman']['ekspedisi'] ?? '') ?> - <?= htmlspecialchars($order['pengiriman']['no_resi'] ?? '') ?></span>
+                                    <small class="text-muted">(<?= htmlspecialchars($order['pengiriman']['tanggal_kirim'] ?? '') ?>)</small>
+                                </div>
+                            <?php else: ?>
+                                <div class="mt-1"><small class="text-muted">Sudah bayar, menunggu pengiriman.</small></div>
+                            <?php endif; ?>
+                        <?php else: ?>
+                            <div class="mt-1"><small class="text-muted">Status kirim muncul setelah bayar.</small></div>
+                        <?php endif; ?>
                     </div>
-                    <?php if (isset($order['status_pembayaran']) && $order['status_pembayaran'] == 'Bayar'): ?>
-                        <button type="button" class="btn btn-secondary btn-sm" disabled>
-                            <i class="fas fa-check-circle"></i> Sudah Bayar
-                        </button>
-                    <?php else: ?>
-                        <a href="<?= base_url('pembayaran/' . $order['id_pesanan']) ?>" class="btn btn-success btn-sm">
-                            <i class="fas fa-money-bill-wave"></i> Bayar Pesanan
-                        </a>
-                    <?php endif; ?>
+                    <div>
+                        <?php if (isset($order['status_pembayaran']) && $order['status_pembayaran'] === 'Bayar'): ?>
+                            <button type="button" class="btn btn-secondary btn-sm" disabled>
+                                <i class="fas fa-check-circle"></i> Sudah Bayar
+                            </button>
+                        <?php else: ?>
+                            <a href="<?= base_url('pembayaran/' . $order['id_pesanan']) ?>" class="btn btn-success btn-sm">
+                                <i class="fas fa-money-bill-wave"></i> Bayar Pesanan
+                            </a>
+                        <?php endif; ?>
+                    </div>
                 </div>
             </div>
         <?php endforeach; ?>

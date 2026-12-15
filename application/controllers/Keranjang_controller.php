@@ -22,11 +22,10 @@ class Keranjang_controller extends CI_Controller
         $keranjang = $this->keranjang_model->get_by_pelanggan($pelanggan_id);
 
         if ($keranjang) {
-            // jika ada keranjang, ambil data produk dari keranjang produk berdasarkan id_keranjang.
+
             $keranjang_id = $keranjang[0]['id_keranjang'];
             $keranjang_produk = $this->keranjang_produk_model->get_by_keranjang($keranjang_id);
 
-            // jika ada produk di keranjang, ambil data produk berdasarkan id_produk.
             $produk = [];
             foreach ($keranjang_produk as $item) {
                 $produk_data = $this->produk_model->get_by_id($item['produk_id']);
@@ -38,8 +37,6 @@ class Keranjang_controller extends CI_Controller
                 }
             }
 
-            // masukan ke $data
-            // tambahkan juga total harga produk
             $total = 0;
             foreach ($produk as $item) {
                 $total += $item['harga'] * $item['jumlah'];
@@ -161,7 +158,6 @@ class Keranjang_controller extends CI_Controller
         $jumlah = $this->input->post('jumlah');
         $id_keranjang_produk = $this->input->post('id_keranjang_produk');
 
-        // cek dulu apakah benar produk ini ada di keranjang
         $keranjang_produk = $this->keranjang_produk_model->get_by_id($id_keranjang_produk);
         if (!$keranjang_produk) {
             $this->session->set_flashdata('message', '
@@ -174,7 +170,6 @@ class Keranjang_controller extends CI_Controller
             return;
         }
 
-        // cek stok produk
         $produk = $this->produk_model->get_by_id($id_produk);
         if (!$produk || $produk['stok'] < $jumlah) {
             $this->session->set_flashdata('message', '
@@ -187,10 +182,8 @@ class Keranjang_controller extends CI_Controller
             return;
         }
 
-        // ubah jumlah produk di keranjang berdasarkan id keranjang dan id produk
         $this->keranjang_produk_model->ubah(['jumlah' => $jumlah], $id_keranjang_produk);
 
-        // hitung total harga produk di keranjang
         $keranjang_id = $keranjang_produk['keranjang_id'];
         $keranjang_produk = $this->keranjang_produk_model->get_by_keranjang($keranjang_id);
         $total = 0;
@@ -201,7 +194,6 @@ class Keranjang_controller extends CI_Controller
             }
         }
 
-        // ubah total harga di keranjang
         $this->keranjang_model->ubah(['total' => $total], $keranjang_id);
         $this->session->set_flashdata('message', '
             <div class="alert alert-success alert-dismissible fade show" role="alert">
@@ -227,7 +219,6 @@ class Keranjang_controller extends CI_Controller
     {
         $id_keranjang_produk = $this->input->post('id_keranjang_produk');
 
-        // cek dulu apakah benar produk ini ada di keranjang
         $keranjang_produk = $this->keranjang_produk_model->get_by_id($id_keranjang_produk);
         if (!$keranjang_produk) {
             $this->session->set_flashdata('message', '
@@ -240,14 +231,11 @@ class Keranjang_controller extends CI_Controller
             return;
         }
 
-        // hapus produk dari keranjang berdasarkan id keranjang produk
         $this->keranjang_produk_model->hapus($id_keranjang_produk);
 
-        // hitung total harga produk di keranjang
         $keranjang_id = $keranjang_produk['keranjang_id'];
         $keranjang_produk = $this->keranjang_produk_model->get_by_keranjang($keranjang_id);
 
-        // jika tidak ada produk di keranjang, hapus keranjang
         if (empty($keranjang_produk)) {
             $this->keranjang_model->hapus($keranjang_id);
             $this->session->set_flashdata('message', '
@@ -268,7 +256,6 @@ class Keranjang_controller extends CI_Controller
             }
         }
 
-        // ubah total harga di keranjang
         $this->keranjang_model->ubah(['total' => $total], $keranjang_id);
         $this->session->set_flashdata('message', '
             <div class="alert alert-success alert-dismissible fade show" role="alert">

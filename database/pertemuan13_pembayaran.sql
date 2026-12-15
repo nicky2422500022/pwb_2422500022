@@ -1,12 +1,3 @@
--- ============================================================
--- PWB Pertemuan 13 : Pembayaran dan Cetak Struk
--- Database : pwb_2422500022
--- Dibuat   : 2026-12-08
--- Catatan  : Skrip ini hanya MENAMBAH tabel baru (pembayaran)
---            beserta foreign key ke pesanan.id_pesanan.
---            Tidak mengubah tabel lama.
--- ============================================================
-
 CREATE TABLE IF NOT EXISTS `pembayaran` (
   `id_pembayaran` INT NOT NULL AUTO_INCREMENT,
   `pesanan_id` INT NOT NULL,

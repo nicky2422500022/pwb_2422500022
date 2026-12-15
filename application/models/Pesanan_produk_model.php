@@ -5,7 +5,6 @@ class Pesanan_produk_model extends CI_Model
 {
     private $_table = "pesanan_produk";
 
-    // Menambah pesanan produk
     public function tambah($data)
     {
         $this->db->insert($this->_table, $data);
@@ -15,7 +14,6 @@ class Pesanan_produk_model extends CI_Model
         return false;
     }
 
-    // Mengambil semua produk berdasarkan id_pesanan
     public function get_by_id_pesanan($id_pesanan)
     {
         $this->db->where('pesanan_id', $id_pesanan);
@@ -23,7 +21,6 @@ class Pesanan_produk_model extends CI_Model
         return $query->result_array();
     }
 
-    // Mengambil detail pesanan beserta nama dan harga produk (JOIN, untuk admin)
     public function get_detailpesanan($id_pesanan)
     {
         $this->db->select('pesanan_produk.*, produk.nama as nama_produk, produk.harga');

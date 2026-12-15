@@ -9,7 +9,6 @@ class Produk_controller extends CI_Controller
 
         is_admin_logged_in();
 
-        // Load model
         $this->load->model('produk_model');
         $this->load->model('produk_kategori_model');
         $this->load->model('produk_gambar_model');
@@ -55,14 +54,12 @@ class Produk_controller extends CI_Controller
             'deskripsi' => ucfirst($this->input->post('deskripsi_produk'))
         ];
 
-        # simpan dan return id_produk
         $id_produk = $this->produk_model->tambah($data);
 
-        # simpan data, terus lakukan upload gambar berdasarkan id produk
         $count = count($_FILES['gambar_produk']['name']);
 
         if ($count > 0) {
-            // jika ada gambar upload
+
             $this->__produk_gambar_upload($count, $id_produk);
         }
 
@@ -105,7 +102,7 @@ class Produk_controller extends CI_Controller
 
     public function ubah_produk($id)
     {
-        // check dulu apakah id dengan produk ada?
+
         $produk = $this->produk_model->get_by_id($id);
 
         if ($produk) {
@@ -144,7 +141,6 @@ class Produk_controller extends CI_Controller
 
         $ubah = $this->produk_model->ubah($data, $id);
 
-        // Cek apakah user memilih gambar baru
         $ada_gambar_baru = FALSE;
 
         if (isset($_FILES['gambar_produk']['name']) && is_array($_FILES['gambar_produk']['name'])) {
@@ -156,18 +152,14 @@ class Produk_controller extends CI_Controller
             }
         }
 
-        // Produk sudah dipastikan ada pada pengecekan get_by_id().
-        // Update dianggap berhasil kecuali gambar baru gagal diupload seluruhnya.
         $berhasil = TRUE;
 
         if ($ada_gambar_baru) {
-            // Upload gambar baru. Gambar lama TIDAK dihapus, jadi gambar baru
-            // justru bertambah ke galeri produk, bukan menggantinya.
+
             $gambar_baru = $this->__produk_gambar_upload_replacement($id);
 
             if (count($gambar_baru) === 0) {
-                // Gambar baru dipilih tetapi gagal seluruhnya diupload:
-                // tidak ada gambar yang bertambah, operasi dianggap gagal.
+
                 $berhasil = FALSE;
             }
         }
@@ -181,10 +173,6 @@ class Produk_controller extends CI_Controller
         redirect('admin/produk');
     }
 
-    /**
-     * Upload gambar produk untuk proses ubah/ganti gambar.
-     * Mengembalikan array nama file yang berhasil diupload.
-     */
     private function __produk_gambar_upload_replacement($id_produk)
     {
         $berhasil = [];
@@ -226,24 +214,18 @@ class Produk_controller extends CI_Controller
         return $berhasil;
     }
 
-    /**
-     * Hapus gambar lama produk (record database + file fisik),
-     * kecuali gambar yang baru saja diupload.
-     */
     private function __hapus_semua_gambar_lama($id_produk, $gambar_baru)
     {
         $list_gambar = $this->produk_gambar_model->get_by_produk_id($id_produk);
 
         foreach ($list_gambar as $gambar) {
-            // Lewati gambar yang baru saja diupload
+
             if (in_array($gambar['nama_gambar'], $gambar_baru)) {
                 continue;
             }
 
-            // Hapus record database
             $this->produk_gambar_model->hapus($gambar['id_gambar']);
 
-            // Hapus file fisik jika ada
             $path = './uploads/produk/' . $gambar['nama_gambar'];
 
             if (file_exists($path)) {
@@ -254,15 +236,14 @@ class Produk_controller extends CI_Controller
 
     public function hapus_gambar($id_gambar, $id_produk)
     {
-        // ambil data gambar
+
         $list_gambar = $this->produk_gambar_model->get_by_produk_id($id_produk);
 
         foreach ($list_gambar as $gambar) {
             if ($gambar['id_gambar'] == $id_gambar) {
-                // hapus record database
+
                 $this->produk_gambar_model->hapus($id_gambar);
 
-                // hapus file fisik jika ada
                 $path = './uploads/produk/' . $gambar['nama_gambar'];
 
                 if (file_exists($path)) {
@@ -275,13 +256,9 @@ class Produk_controller extends CI_Controller
         redirect('admin/produk/ubah/' . $id_produk);
     }
 
-    /**
-     * Ganti satu gambar produk tanpa mengubah gambar lain.
-     * Gambar lama dihapus hanya setelah gambar baru berhasil diunggah.
-     */
     public function ubah_gambar($id_gambar, $id_produk)
     {
-        // ambil data gambar yang akan diganti
+
         $gambar_lama = NULL;
 
         $list_gambar = $this->produk_gambar_model->get_by_produk_id($id_produk);
@@ -293,21 +270,18 @@ class Produk_controller extends CI_Controller
             }
         }
 
-        // gambar tidak ditemukan, kembalikan ke halaman ubah produk
         if ($gambar_lama === NULL) {
             $this->session->set_flashdata('message', '<div class="alert alert-danger d-flex align-items-center alert-dismissible fade show" role="alert"><svg class="bi flex-shrink-0 me-2" width="24" height="24" role="img" aria-label="Danger:"><use xlink:href="#exclamation-triangle-fill"/></svg><div>gambar tidak ditemukan!!</div><button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button></div>');
 
             redirect('admin/produk/ubah/' . $id_produk);
         }
 
-        // gambar baru dipilih lewat form?
         $ada_gambar_baru = FALSE;
 
         if (isset($_FILES['gambar_produk_baru']['name']) && !empty($_FILES['gambar_produk_baru']['name'])) {
             $ada_gambar_baru = TRUE;
         }
 
-        // belum ada gambar baru dipilih: tampilkan form ubah gambar
         if (!$ada_gambar_baru) {
             $data['title'] = 'Ubah gambar produk';
             $data['produk'] = $this->produk_model->get_by_id($id_produk);
@@ -321,7 +295,6 @@ class Produk_controller extends CI_Controller
             return;
         }
 
-        // upload gambar baru terlebih dahulu
         $_FILES['file']['name'] = $_FILES['gambar_produk_baru']['name'];
         $_FILES['file']['type'] = $_FILES['gambar_produk_baru']['type'];
         $_FILES['file']['tmp_name'] = $_FILES['gambar_produk_baru']['tmp_name'];
@@ -336,14 +309,12 @@ class Produk_controller extends CI_Controller
 
         $this->load->library('upload', $config);
 
-        // upload gagal: gambar lama tetap utuh, tidak ada yang dihapus
         if (!$this->upload->do_upload('file')) {
             $this->session->set_flashdata('message', '<div class="alert alert-danger d-flex align-items-center alert-dismissible fade show" role="alert"><svg class="bi flex-shrink-0 me-2" width="24" height="24" role="img" aria-label="Danger:"><use xlink:href="#exclamation-triangle-fill"/></svg><div>Gagal mengganti gambar!!</div><button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button></div>');
 
             redirect('admin/produk/ubah/' . $id_produk);
         }
 
-        // upload berhasil: simpan record gambar baru
         $uploadData = $this->upload->data();
         $filename = $uploadData['file_name'];
 
@@ -354,7 +325,6 @@ class Produk_controller extends CI_Controller
 
         $this->produk_gambar_model->tambah($data);
 
-        // hapus record dan file gambar lama
         $this->produk_gambar_model->hapus($id_gambar);
 
         $path_lama = './uploads/produk/' . $gambar_lama['nama_gambar'];
@@ -370,21 +340,19 @@ class Produk_controller extends CI_Controller
 
     public function hapus_produk($id)
     {
-        // check apakah ada produk
+
         $produk = $this->produk_model->get_by_id($id);
 
         if ($produk) {
-            // ambil data gambar
+
             $list_gambar = $this->produk_gambar_model->get_by_produk_id($id);
 
             foreach ($list_gambar as $gambar) {
                 $id_gambar = $gambar['id_gambar'];
                 $nama_gambar = $gambar['nama_gambar'];
 
-                // hapus gambar di database
                 $this->produk_gambar_model->hapus($id_gambar);
 
-                // hapus gambar di file
                 $path = './uploads/produk/' . $nama_gambar;
 
                 if (file_exists($path)) {
@@ -392,7 +360,6 @@ class Produk_controller extends CI_Controller
                 }
             }
 
-            // hapus produk di database
             $this->produk_model->hapus($id);
 
             $this->session->set_flashdata('message', '<div class="alert alert-success d-flex align-items-center alert-dismissible fade show" role="alert"><svg class="bi flex-shrink-0 me-2" width="24" height="24" role="img" aria-label="Success:"><use xlink:href="#check-circle-fill"/></svg><div>Berhasil menghapus produk!!</div><button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button></div>');

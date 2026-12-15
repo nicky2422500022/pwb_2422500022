@@ -25,7 +25,6 @@ class Pembayaran_controller extends CI_Controller
             return;
         }
 
-        // Ambil pesanan dan validasi kepemilikan
         $pesanan = $this->pesanan_model->get_by_id($pesanan_id);
 
         if (!$pesanan || $pesanan['pelanggan_id'] != $pelanggan_id) {
@@ -33,10 +32,8 @@ class Pembayaran_controller extends CI_Controller
             return;
         }
 
-        // Ambil pembayaran yang sudah ada
         $pembayaran = $this->pembayaran_model->get_by_pesanan($pesanan_id);
 
-        // Hitung total berdasarkan detail pesanan
         $detail = $this->pesanan_produk_model->get_by_id_pesanan($pesanan_id);
         $total = 0;
         foreach ($detail as $item) {
@@ -88,7 +85,7 @@ class Pembayaran_controller extends CI_Controller
                 ];
 
                 if ($pembayaran) {
-                    // Ganti bukti jika pembayaran belum diverifikasi
+
                     $this->pembayaran_model->update($pembayaran['id_pembayaran'], $data_pembayaran);
                 } else {
                     $this->pembayaran_model->insert($data_pembayaran);

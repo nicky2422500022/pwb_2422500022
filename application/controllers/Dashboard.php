@@ -18,7 +18,6 @@ class Dashboard extends CI_Controller {
         $data['list_produk'] = $this->produk_model->get_all();
         $data['list_kategori'] = $this->produk_kategori_model->get_all();
 
-        // Filter pencarian produk untuk form search pada navbar (parameter ?q=).
         $keyword = $this->input->get('q');
         if (!empty($keyword)) {
             $hasil = array();

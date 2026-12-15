@@ -8,7 +8,7 @@
     <meta name="description" content="" />
     <meta name="author" content="" />
     <title><?= isset($title) ? $title : 'Toko Online - PWB 2422500022' ?></title>
-    <!-- <link href="https://cdn.jsdelivr.net/npm/simple-datatables@latest/dist/style.css" rel="stylesheet" /> -->
+
     <link href="<?= base_url() ?>assets/template_frontend/css/styles.css" rel="stylesheet" />
     <script src="<?= base_url() ?>assets/template_frontend/plugins/fontawesome/js/all.js" crossorigin="anonymous"></script>
     <script src="<?= base_url() ?>assets/template_frontend/plugins/jquery/jquery-1.11.0.min.js" crossorigin="anonymous"></script>
